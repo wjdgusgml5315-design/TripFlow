@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 여행 리스트 - TripFlow</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <button class="button--icon" onclick="history.back()"><span class="material-icons-round">arrow_back</span></button>
+            <h1 class="header__title" style="flex:1; text-align:center; margin-right: 40px;">내 여행 리스트</h1>
+        </header>
+
+        <main class="section">
+            <div class="chip-group">
+                <div class="chip chip--active">전체</div>
+                <div class="chip">예정된 여행</div>
+                <div class="chip">다녀온 여행</div>
+                <div class="chip">저장한 장소</div>
+            </div>
+
+            <div class="trip-grid" style="margin-top: var(--spacing-24);">
+                <!-- Scheduled -->
+                <article class="card card--full-image" data-category="예정된 여행">
+                    <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=400&q=80" alt="도쿄" class="card--full-image__img">
+                    <h4 class="card--full-image__title">도쿄 맛집 탐방</h4>
+                    <p class="card--full-image__date">2026.05.20 - 05.24</p>
+                </article>
+                <article class="card card--full-image" data-category="예정된 여행">
+                    <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=400&q=80" alt="베네치아" class="card--full-image__img">
+                    <h4 class="card--full-image__title">낭만 베네치아</h4>
+                    <p class="card--full-image__date">2026.06.15 - 06.20</p>
+                </article>
+                <article class="card card--full-image" data-category="예정된 여행">
+                    <img src="https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=400&q=80" alt="런던" class="card--full-image__img">
+                    <h4 class="card--full-image__title">런던 시티 투어</h4>
+                    <p class="card--full-image__date">2026.07.10 - 07.15</p>
+                </article>
+                <!-- Past -->
+                <article class="card card--full-image" data-category="다녀온 여행">
+                    <img src="https://images.unsplash.com/photo-1547039956-628f80459a92?auto=format&fit=crop&w=400&q=80" alt="경주" class="card--full-image__img">
+                    <h4 class="card--full-image__title">경주 역사 기행</h4>
+                    <p class="card--full-image__date">2025.11.12 - 11.14</p>
+                </article>
+                <article class="card card--full-image" data-category="다녀온 여행">
+                    <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=400&q=80" alt="삿포로" class="card--full-image__img">
+                    <h4 class="card--full-image__title">삿포로 겨울 여행</h4>
+                    <p class="card--full-image__date">2025.12.20 - 12.25</p>
+                </article>
+                <article class="card card--full-image" data-category="다녀온 여행">
+                    <img src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=400&q=80" alt="부산" class="card--full-image__img">
+                    <h4 class="card--full-image__title">부산 바다 힐링</h4>
+                    <p class="card--full-image__date">2026.01.05 - 01.07</p>
+                </article>
+                <!-- Saved -->
+                <article class="card card--full-image" data-category="저장한 장소">
+                    <img src="https://images.unsplash.com/photo-1512412046876-f386342eddb3?auto=format&fit=crop&w=400&q=80" alt="바르셀로나" class="card--full-image__img">
+                    <h4 class="card--full-image__title">바르셀로나</h4>
+                    <p class="card--full-image__date">버킷리스트 #1</p>
+                </article>
+                <article class="card card--full-image" data-category="저장한 장소">
+                    <img src="https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=400&q=80" alt="교토" class="card--full-image__img">
+                    <h4 class="card--full-image__title">교토 산책</h4>
+                    <p class="card--full-image__date">버킷리스트 #2</p>
+                </article>
+                <article class="card card--full-image" data-category="저장한 장소">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" alt="아이슬란드" class="card--full-image__img">
+                    <h4 class="card--full-image__title">오로라 투어</h4>
+                    <p class="card--full-image__date">버킷리스트 #3</p>
+                </article>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="bottom-nav__item bottom-nav__item--active" data-screen="index">
+                <span class="material-icons-round bottom-nav__icon">home</span>
+                <span>홈</span>
+            </button>
+            <button class="bottom-nav__item" data-screen="dashboard">
+                <span class="material-icons-round bottom-nav__icon">event_note</span>
+                <span>일정</span>
+            </button>
+            <button class="bottom-nav__item bottom-nav__item--center" data-screen="create">
+                <span class="material-icons-round bottom-nav__icon">add_circle</span>
+                <span>여행 만들기</span>
+            </button>
+            <button class="bottom-nav__item" data-screen="record">
+                <span class="material-icons-round bottom-nav__icon">auto_stories</span>
+                <span>기록</span>
+            </button>
+            <button class="bottom-nav__item" data-screen="my-page">
+                <span class="material-icons-round bottom-nav__icon">person</span>
+                <span>마이</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

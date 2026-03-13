@@ -1,0 +1,88 @@
+@import 'variables.css';
+@import 'reset.css';
+@import 'components/buttons.css';
+@import 'components/cards.css';
+@import 'components/nav.css';
+@import 'components/inputs.css';
+@import 'components/chips.css';
+
+/* Global Layout Utilities */
+.app-container {
+  width: 100%;
+  max-width: 390px; /* iPhone 13 logical width */
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 80px; /* Space for bottom nav */
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    max-width: 768px;
+    box-shadow: var(--shadow-medium);
+  }
+}
+
+.section {
+  padding: var(--spacing-24) var(--spacing-20);
+}
+
+.section__title {
+  font-size: 20px;
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-16);
+}
+
+.u-flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Trip List & Card System */
+.trip-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+    margin-top: var(--spacing-16);
+}
+
+.trip-card {
+    flex: 0 0 40%;
+    scroll-snap-align: start;
+    box-shadow: none;
+}
+
+.trip-card__thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-radius: var(--radius-s);
+}
+
+.trip-card__body {
+    padding: 8px 0;
+}
+
+.trip-card__title {
+    font-size: 14px;
+    font-weight: var(--weight-semibold);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.trip-card__meta {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    margin: 0;
+}

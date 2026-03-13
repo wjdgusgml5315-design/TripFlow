@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripFlow - 함께하는 여행의 시작</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header__title">TripFlow</h1>
+            <div class="header__actions">
+                <button class="button--icon"><span class="material-icons-round">notifications</span></button>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <section class="section">
+            <div class="search-bar">
+                <input type="text" class="search-bar__input" placeholder="어디로 여행을 떠나시나요?">
+                <span class="material-icons-round search-bar__icon">search</span>
+            </div>
+        </section>
+
+        <!-- Active Trip Section -->
+        <section class="section">
+            <h2 class="section__title">진행 중인 여행</h2>
+            <article class="card card--trip" onclick="location.href='dashboard.html'">
+                <img src="https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=800&q=80" alt="제주도" class="card__image">
+                <div class="card__content">
+                    <h3 class="card__title">제주도 감성 여행</h3>
+                    <p class="card__subtitle">2026.04.10 - 04.13</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- My Trips List -->
+        <section class="section">
+            <div class="u-flex-between">
+                <h2 class="section__title">내 여행 리스트</h2>
+                <button class="button--ghost button--small" onclick="location.href='my-trips.html'">전체보기</button>
+            </div>
+            <div class="chip-group">
+                <div class="chip chip--active">전체</div>
+                <div class="chip">예정된 여행</div>
+                <div class="chip">다녀온 여행</div>
+                <div class="chip">저장한 장소</div>
+            </div>
+            <div class="trip-list">
+                <!-- Scheduled -->
+                <article class="trip-card" data-category="예정된 여행">
+                    <div class="trip-card__thumb" style="background-image: url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="trip-card__body">
+                        <h4 class="trip-card__title">도쿄 맛집 탐방</h4>
+                        <p class="trip-card__meta">2026.05.20 - 05.24</p>
+                    </div>
+                </article>
+
+                <article class="trip-card" data-category="예정된 여행">
+                    <div class="trip-card__thumb" style="background-image: url('https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="trip-card__body">
+                        <h4 class="trip-card__title">낭만 베네치아</h4>
+                        <p class="trip-card__meta">2026.06.15 - 06.20</p>
+                    </div>
+                </article>
+
+                <article class="trip-card" data-category="예정된 여행">
+                    <div class="trip-card__thumb" style="background-image: url('https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="trip-card__body">
+                        <h4 class="trip-card__title">런던 시티 투어</h4>
+                        <p class="trip-card__meta">2026.07.10 - 07.15</p>
+                    </div>
+                </article>
+
+                <!-- Past -->
+                <article class="trip-card" data-category="다녀온 여행">
+                    <div class="trip-card__thumb" style="background-image: url('img/juju.jpg');"></div>
+                    <div class="trip-card__body">
+                        <h4 class="trip-card__title">경주 역사 기행</h4>
+                        <p class="trip-card__meta">2025.11.12 - 11.14</p>
+                    </div>
+                </article>
+
+                <article class="trip-card" data-category="다녀온 여행">
+                    <div class="trip-card__thumb" style="background-image: url('https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="trip-card__body">
+                        <h4 class="trip-card__title">삿포로 겨울 여행</h4>
+                        <p class="trip-card__meta">2025.12.20 - 12.25</p>
+                    </div>
+                </article>
+
+                <article class="trip-card" data-category="다녀온 여행">
+                    <div class="trip-card__thumb" style="background-image: url('https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="trip-card__body">
+                        <h4 class="trip-card__title">부산 바다 힐링</h4>
+                        <p class="trip-card__meta">2026.01.05 - 01.07</p>
+                    </div>
+                </article>
+
+                <!-- Saved -->
+                <article class="trip-card" data-category="저장한 장소">
+                    <div class="trip-card__thumb" style="background-image: url('https://images.unsplash.com/photo-1512412046876-f386342eddb3?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="trip-card__body">
+                        <h4 class="trip-card__title">바르셀로나</h4>
+                        <p class="trip-card__meta">버킷리스트 #1</p>
+                    </div>
+                </article>
+
+                <article class="trip-card" data-category="저장한 장소">
+                    <div class="trip-card__thumb" style="background-image: url('https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="trip-card__body">
+                        <h4 class="trip-card__title">교토 산책</h4>
+                        <p class="trip-card__meta">버킷리스트 #2</p>
+                    </div>
+                </article>
+
+                <article class="trip-card" data-category="저장한 장소">
+                    <div class="trip-card__thumb" style="background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="trip-card__body">
+                        <h4 class="trip-card__title">아이슬란드 오로라</h4>
+                        <p class="trip-card__meta">버킷리스트 #3</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Recommended Section -->
+        <section class="section" style="padding-bottom: 40px;">
+            <h2 class="section__title">추천 여행지</h2>
+            <div class="scroll-x" style="display: flex; overflow-x: auto; gap: 12px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 8px;">
+                <article class="card--recommend" style="flex: 0 0 40%; scroll-snap-align: start;">
+                    <div style="aspect-ratio: 1/1; width: 100%; background: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=400&q=80') center/cover; border-radius: var(--radius-s);"></div>
+                    <div style="padding: 8px 0;">
+                        <h4 style="font-size: 14px; font-weight: var(--weight-semibold); margin: 0;">파리</h4>
+                        <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0;">3박 4일 일정</p>
+                    </div>
+                </article>
+                <article class="card--recommend" style="flex: 0 0 40%; scroll-snap-align: start;">
+                    <div style="aspect-ratio: 1/1; width: 100%; background: url('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=400&q=80') center/cover; border-radius: var(--radius-s);"></div>
+                    <div style="padding: 8px 0;">
+                        <h4 style="font-size: 14px; font-weight: var(--weight-semibold); margin: 0;">뉴욕</h4>
+                        <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0;">5박 6일 일정</p>
+                    </div>
+                </article>
+                <article class="card--recommend" style="flex: 0 0 40%; scroll-snap-align: start;">
+                    <div style="aspect-ratio: 1/1; width: 100%; background: url('https://images.unsplash.com/photo-1534351590666-13e3e96b5017?auto=format&fit=crop&w=400&q=80') center/cover; border-radius: var(--radius-s);"></div>
+                    <div style="padding: 8px 0;">
+                        <h4 style="font-size: 14px; font-weight: var(--weight-semibold); margin: 0;">암스테르담</h4>
+                        <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0;">2박 3일 일정</p>
+                    </div>
+                </article>
+                <article class="card--recommend" style="flex: 0 0 40%; scroll-snap-align: start;">
+                    <div style="aspect-ratio: 1/1; width: 100%; background: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=400&q=80') center/cover; border-radius: var(--radius-s);"></div>
+                    <div style="padding: 8px 0;">
+                        <h4 style="font-size: 14px; font-weight: var(--weight-semibold); margin: 0;">런던</h4>
+                        <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0;">4박 5일 일정</p>
+                    </div>
+                </article>
+                <article class="card--recommend" style="flex: 0 0 40%; scroll-snap-align: start;">
+                    <div style="aspect-ratio: 1/1; width: 100%; background: url('img/roma.jpg') center/cover; border-radius: var(--radius-s);"></div>
+                    <div style="padding: 8px 0;">
+                        <h4 style="font-size: 14px; font-weight: var(--weight-semibold); margin: 0;">로마</h4>
+                        <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0;">6박 7일 일정</p>
+                    </div>
+                </article>
+                <article class="card--recommend" style="flex: 0 0 40%; scroll-snap-align: start;">
+                    <div style="aspect-ratio: 1/1; width: 100%; background: url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=400&q=80') center/cover; border-radius: var(--radius-s);"></div>
+                    <div style="padding: 8px 0;">
+                        <h4 style="font-size: 14px; font-weight: var(--weight-semibold); margin: 0;">발리</h4>
+                        <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0;">5박 6일 일정</p>
+                    </div>
+                </article>
+                <article class="card--recommend" style="flex: 0 0 40%; scroll-snap-align: start;">
+                    <div style="aspect-ratio: 1/1; width: 100%; background: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=400&q=80') center/cover; border-radius: var(--radius-s);"></div>
+                    <div style="padding: 8px 0;">
+                        <h4 style="font-size: 14px; font-weight: var(--weight-semibold); margin: 0;">교토</h4>
+                        <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0;">2박 3일 일정</p>
+                    </div>
+                </article>
+                <article class="card--recommend" style="flex: 0 0 40%; scroll-snap-align: start;">
+                    <div style="aspect-ratio: 1/1; width: 100%; background: url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=400&q=80') center/cover; border-radius: var(--radius-s);"></div>
+                    <div style="padding: 8px 0;">
+                        <h4 style="font-size: 14px; font-weight: var(--weight-semibold); margin: 0;">우부드</h4>
+                        <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0;">4박 5일 일정</p>
+                    </div>
+                </article>
+                <article class="card--recommend" style="flex: 0 0 40%; scroll-snap-align: start;">
+                    <div style="aspect-ratio: 1/1; width: 100%; background: url('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=400&q=80') center/cover; border-radius: var(--radius-s);"></div>
+                    <div style="padding: 8px 0;">
+                        <h4 style="font-size: 14px; font-weight: var(--weight-semibold); margin: 0;">시드니</h4>
+                        <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0;">5박 6일 일정</p>
+                    </div>
+                </article>
+                <article class="card--recommend" style="flex: 0 0 40%; scroll-snap-align: start;">
+                    <div style="aspect-ratio: 1/1; width: 100%; background: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=400&q=80') center/cover; border-radius: var(--radius-s);"></div>
+                    <div style="padding: 8px 0;">
+                        <h4 style="font-size: 14px; font-weight: var(--weight-semibold); margin: 0;">두바이</h4>
+                        <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0;">3박 4일 일정</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="bottom-nav__item" data-screen="index">
+                <span class="material-icons-round bottom-nav__icon">home</span>
+                <span>홈</span>
+            </button>
+            <button class="bottom-nav__item" data-screen="dashboard">
+                <span class="material-icons-round bottom-nav__icon">event_note</span>
+                <span>일정</span>
+            </button>
+            <button class="bottom-nav__item bottom-nav__item--center" data-screen="create">
+                <span class="material-icons-round bottom-nav__icon">add_circle</span>
+                <span>여행 만들기</span>
+            </button>
+            <button class="bottom-nav__item" data-screen="record">
+                <span class="material-icons-round bottom-nav__icon">auto_stories</span>
+                <span>기록</span>
+            </button>
+            <button class="bottom-nav__item" data-screen="my-page">
+                <span class="material-icons-round bottom-nav__icon">person</span>
+                <span>마이</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

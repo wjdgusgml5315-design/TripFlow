@@ -1,0 +1,247 @@
+/* Card Block */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.card:active {
+  transform: scale(0.99);
+}
+
+/* Trip Card */
+.card--trip {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 200px;
+}
+
+.card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.9);
+}
+
+.card__content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--spacing-16);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+  color: var(--color-surface);
+}
+
+.card__title {
+  font-size: 18px;
+  font-weight: var(--weight-bold);
+}
+
+.card__subtitle {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Schedule / Place Card */
+.card--place {
+  width: 100%;
+  padding: var(--spacing-16);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  margin-bottom: 0;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-soft);
+}
+
+.card__thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-m);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.card__body {
+  flex: 1;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.card__name {
+  font-size: 16px;
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.card__desc {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* Popup System */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 2000;
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn 0.3s ease;
+}
+
+.popup-overlay.center {
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-content {
+  width: 100%;
+  background: var(--color-surface);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  padding: var(--spacing-24);
+  animation: slideUp 0.3s ease;
+}
+
+.popup-overlay.center .popup-content {
+  width: 85%;
+  border-radius: var(--radius-xl);
+  animation: scaleUp 0.3s ease;
+}
+
+.popup-title {
+  font-size: 18px;
+  font-weight: var(--weight-bold);
+  margin-bottom: var(--spacing-20);
+  text-align: center;
+}
+
+.popup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.popup-button {
+  width: 100%;
+  padding: var(--spacing-16);
+  border-radius: var(--radius-l);
+  font-size: 16px;
+  font-weight: var(--weight-semibold);
+}
+
+.fade-out {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Dashboard Badges */
+.badge--d10 {
+  display: inline-block;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  padding: 4px 12px;
+  border-radius: var(--radius-s);
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  margin-bottom: var(--spacing-12);
+}
+
+/* Updated Featured Card */
+.card--featured.has-gradient::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0,0,0,0.6), transparent);
+  z-index: 0;
+}
+
+.card--featured__content {
+  position: relative;
+  z-index: 10;
+}
+
+/* 1x1 Grid for My Trips */
+.trip-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-16);
+}
+
+.card--full-image {
+  box-shadow: none;
+}
+
+.card--full-image__img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: var(--radius-l);
+  margin-bottom: var(--spacing-8);
+}
+
+.card--full-image__title {
+  font-size: 14px;
+  font-weight: var(--weight-semibold);
+  margin-bottom: 2px;
+}
+
+.card--full-image__date {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+/* Autocomplete Suggestions */
+.autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: var(--radius-s);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  z-index: 1000;
+  list-style: none;
+  margin-top: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  display: none;
+  padding: 8px 0;
+}
+
+.autocomplete-list li {
+  padding: 10px 16px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.autocomplete-list li:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
